@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>Paint Studio — Web Preview</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="titlebar">
+      <div class="brand"><span class="brand-mark">✎</span><span>Paint Studio</span><small>WEB PREVIEW</small></div>
+      <div class="title-actions">
+        <span class="save-state" id="saveState">Ready</span>
+        <button class="icon-btn" id="langBtn" aria-label="Switch language">عربي</button>
+        <button class="icon-btn" id="downloadBtn" title="Download image">↓</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Main menu">
+      <button class="tab active" data-tab="home" data-i18n="home">Home</button>
+      <button class="tab" data-tab="image" data-i18n="image">Image</button>
+      <button class="tab" data-tab="view" data-i18n="view">View</button>
+      <span class="tab-spacer"></span><span class="doc-name" data-i18n="untitled">Untitled canvas</span>
+    </nav>
+    <section class="ribbon">
+      <div class="tool-group">
+        <div class="tool-grid">
+          <button class="tool active" data-tool="brush" title="Brush"><span>✎</span><small data-i18n="brush">Brush</small></button>
+          <button class="tool" data-tool="eraser" title="Eraser"><span>▱</span><small data-i18n="eraser">Eraser</small></button>
+          <button class="tool" data-tool="line" title="Line"><span>／</span><small data-i18n="line">Line</small></button>
+          <button class="tool" data-tool="rect" title="Rectangle"><span>▭</span><small data-i18n="rectangle">Rectangle</small></button>
+          <button class="tool" data-tool="ellipse" title="Ellipse"><span>◯</span><small data-i18n="ellipse">Ellipse</small></button>
+          <button class="tool" data-tool="text" title="Text"><span>T</span><small data-i18n="text">Text</small></button>
+        </div>
+        <label class="group-label" data-i18n="tools">Tools</label>
+      </div>
+      <div class="ribbon-divider"></div>
+      <div class="tool-group settings-group">
+        <div class="setting-row"><label for="size" data-i18n="size">Size</label><input id="size" type="range" min="1" max="36" value="5"><output id="sizeValue">5 px</output></div>
+        <div class="setting-row"><label for="color" data-i18n="color">Color</label><input id="color" type="color" value="#2563eb"><span class="swatch" id="swatch"></span></div>
+        <label class="group-label" data-i18n="brushSettings">Brush settings</label>
+      </div>
+      <div class="ribbon-divider"></div>
+      <div class="tool-group colors-group">
+        <div class="palette" id="palette">
+          <button style="--c:#111827" data-color="#111827"></button><button style="--c:#ffffff" data-color="#ffffff"></button>
+          <button style="--c:#ef4444" data-color="#ef4444"></button><button style="--c:#f97316" data-color="#f97316"></button>
+          <button style="--c:#eab308" data-color="#eab308"></button><button style="--c:#22c55e" data-color="#22c55e"></button>
+          <button style="--c:#06b6d4" data-color="#06b6d4"></button><button style="--c:#2563eb" data-color="#2563eb"></button>
+          <button style="--c:#8b5cf6" data-color="#8b5cf6"></button><button style="--c:#ec4899" data-color="#ec4899"></button>
+          <button style="--c:#a16207" data-color="#a16207"></button><button style="--c:#94a3b8" data-color="#94a3b8"></button>
+        </div>
+        <label class="group-label" data-i18n="colors">Colors</label>
+      </div>
+      <div class="ribbon-divider"></div>
+      <div class="tool-group actions-group">
+        <button class="action-btn" id="undoBtn">↶ <span data-i18n="undo">Undo</span></button>
+        <button class="action-btn" id="clearBtn">⌫ <span data-i18n="clear">Clear</span></button>
+        <label class="group-label" data-i18n="actions">Actions</label>
+      </div>
+    </section>
+    <section class="workspace">
+      <aside class="side-panel">
+        <div class="panel-heading" data-i18n="canvas">Canvas</div>
+        <div class="canvas-meta"><span class="meta-dot"></span><span data-i18n="whiteCanvas">White canvas</span></div>
+        <div class="panel-note" data-i18n="canvasHint">Draw with your mouse, finger, or stylus.</div>
+        <div class="panel-heading layers-heading" data-i18n="layers">Layers</div>
+        <div class="layer-card"><span class="layer-thumb">▧</span><span data-i18n="background">Background</span><span class="eye">◉</span></div>
+        <div class="panel-note" data-i18n="layerHint">One editable layer in this preview.</div>
+      </aside>
+      <div class="canvas-stage">
+        <div class="canvas-wrap"><canvas id="canvas" width="1200" height="760" aria-label="Drawing canvas"></canvas></div>
+      </div>
+    </section>
+    <footer class="statusbar"><span id="statusTool">Brush</span><span class="status-center" data-i18n="previewMode">Interactive web preview</span><span id="dimensions">1200 × 760 px</span></footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
