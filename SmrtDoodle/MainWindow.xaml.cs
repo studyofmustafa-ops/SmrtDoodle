@@ -76,7 +76,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         _fileService = new FileService(this);
-        Title = "SmrtDoodle";
+        Title = "Paint Studio";
         ExtendsContentIntoTitleBar = false;
         InitializeTools();
         InitializeColorPalette();
@@ -100,7 +100,7 @@ public sealed partial class MainWindow : Window
         if (!SmrtPadBridgeSession.IsActive) return;
         InsertIntoDocumentItem.Visibility = Visibility.Visible;
         InsertButton.Visibility = Visibility.Visible;
-        Title = "SmrtDoodle - Insert into SmrtPad";
+        Title = "Paint Studio - Insert into SmrtPad";
     }
 
     private bool _bridgeResultSent;
@@ -164,7 +164,7 @@ public sealed partial class MainWindow : Window
         var name = string.IsNullOrEmpty(path)
             ? "Untitled"
             : System.IO.Path.GetFileName(path);
-        Title = _fileService.HasUnsavedChanges ? $"SmrtDoodle - {name} *" : $"SmrtDoodle - {name}";
+        Title = _fileService.HasUnsavedChanges ? $"Paint Studio - {name} *" : $"Paint Studio - {name}";
     }
 
     private void ParseLaunchArgs()
@@ -1774,7 +1774,7 @@ public sealed partial class MainWindow : Window
 
             _fileService.CurrentFilePath = file.Path;
             _fileService.HasUnsavedChanges = false;
-            Title = $"SmrtDoodle - {file.Name}";
+            Title = $"Paint Studio - {file.Name}";
             RefreshLayerList();
             UpdateCanvasSize();
             DrawingCanvas.Invalidate();
@@ -1843,7 +1843,7 @@ public sealed partial class MainWindow : Window
         var panel = new StackPanel { Spacing = 8 };
         panel.Children.Add(new TextBlock
         {
-            Text = "SmrtDoodle",
+            Text = "Paint Studio",
             FontSize = 24,
             FontWeight = Microsoft.UI.Text.FontWeights.Bold
         });
