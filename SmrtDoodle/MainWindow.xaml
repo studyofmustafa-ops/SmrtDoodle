@@ -9,7 +9,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="SmrtDoodle">
+    Title="Paint Studio">
 
     <Window.SystemBackdrop>
         <MicaBackdrop />
@@ -191,8 +191,8 @@
                 Background="{ThemeResource LayerFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
                 BorderThickness="0,0,0,1"
-                Padding="4"
-                Height="100">
+                Padding="8,6"
+                Height="108">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>  <!-- Tools -->
@@ -466,7 +466,7 @@
                           AutomationProperties.Name="Canvas workspace"
                           AutomationProperties.LandmarkType="Main"
                           HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                          ZoomMode="Disabled" Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}">
+                          ZoomMode="Disabled" Background="{ThemeResource SolidBackgroundFillColorSecondaryBrush}">
                 <Grid x:Name="CanvasContainer" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20"
                       FlowDirection="LeftToRight">
                     <!-- Main drawing canvas -->
@@ -505,7 +505,7 @@
             </ScrollViewer>
 
             <!-- Layer Panel -->
-            <Grid Grid.Column="1" Width="220"
+            <Grid Grid.Column="1" Width="248"
                   AutomationProperties.Name="Layer panel"
                   AutomationProperties.LandmarkType="Custom"
                   AutomationProperties.LocalizedLandmarkType="Layers"
@@ -644,7 +644,7 @@
         </Grid>
 
         <!-- Status Bar -->
-        <Grid Grid.Row="3" Padding="6,2" ColumnSpacing="16"
+        <Grid Grid.Row="3" Padding="10,4" ColumnSpacing="18"
               AutomationProperties.Name="Status bar"
               AutomationProperties.LandmarkType="Custom"
               AutomationProperties.LocalizedLandmarkType="Status"
